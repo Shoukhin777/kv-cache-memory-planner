@@ -1,0 +1,21 @@
+# KV Cache Memory Planner
+
+> Estimate transformer key-value cache memory for grouped-query attention, context lengths and concurrent sequences using exact byte arithmetic.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Layer count, KV heads, head dimension, bits per cached element, context tokens, concurrent sequences and optional memory budget.
+- Output: Per-sequence and aggregate packed KV cache bytes, budget fit and maximum context length under the model.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: The estimate covers densely packed K/V tensors only; excludes model weights, padding, block allocation, quantization metadata, activations, runtime overhead and architecture-specific cache behavior. Not a live GPU measurement or allocation tool.

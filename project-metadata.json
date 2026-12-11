@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "kv-cache-memory-planner",
+  "title": "KV Cache Memory Planner",
+  "summary": "Estimate transformer key-value cache memory for grouped-query attention, context lengths and concurrent sequences using exact byte arithmetic.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "Layer count, KV heads, head dimension, bits per cached element, context tokens, concurrent sequences and optional memory budget.",
+    "outputs": "Per-sequence and aggregate packed KV cache bytes, budget fit and maximum context length under the model.",
+    "documentation": "README.md",
+    "limitations": "The estimate covers densely packed K/V tensors only; excludes model weights, padding, block allocation, quantization metadata, activations, runtime overhead and architecture-specific cache behavior. Not a live GPU measurement or allocation tool."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "llm",
+    "kv-cache",
+    "memory-planning",
+    "inference",
+    "transformer",
+    "python",
+    "unlimitedbd-labs",
+    "open-source",
+    "automation",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#Llm",
+    "#KvCache",
+    "#MemoryPlanning",
+    "#Inference",
+    "#Transformer",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#OpenSource",
+    "#Automation",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Estimate transformer key-value cache memory for grouped-query attention, context lengths and concurrent sequences using exact byte arithmetic. Inputs: Layer count, KV heads, head dimension, bits per cached element, context tokens, concurrent sequences and optional memory budget. Outputs: Per-sequence and aggregate packed KV cache bytes, budget fit and maximum context length under the model. Limits: The estimate covers densely packed K/V tensors only; excludes model weights, padding, block allocation, quantization metadata, activations, runtime overhead and architecture-specific cache behavior. Not a live GPU measurement or allocation tool.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}
